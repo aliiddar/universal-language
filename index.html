@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal Language — jogo de binário, decimal e hexadecimal</title>
+<meta name="description" content="Jogo educacional para aprender a converter entre binário, decimal e hexadecimal. Downloads para Windows, Linux e servidor de sala de aula.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="chip">CTISM · UFSM</span>
+  <a class="chip" href="en.html" lang="en">English</a>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Universal Language</h1>
+  <div class="row">
+    <output class="val" id="dec">128</output><span aria-hidden="true">≡</span>
+    <div class="bits" id="bits" role="group" aria-label="Oito bits, do peso 128 ao peso 1"></div>
+    <span aria-hidden="true">≡</span><output class="val" id="hex">0x80</output>
+  </div>
+  <div class="hint">Clique nos bits: é assim que se joga.</div>
+  <p>Um jogo educacional para aprender a converter entre <strong>binário, decimal e hexadecimal</strong>. As linhas de desafio vão surgindo; você monta o valor ligando os bits ou digita a resposta antes que o tabuleiro encha.</p>
+  <a class="btn" href="#baixar">Baixar o jogo</a>
+</div>
+
+<section>
+  <h2>O que tem no jogo</h2>
+  <div class="cols two">
+    <div class="card"><h3>25 níveis em três etapas</h3><p>Conceito (os números crescem), fluência (o relógio aperta) e abstração (os auxílios visuais vão saindo).</p></div>
+    <div class="card"><h3>Ensina com os seus erros</h3><p>O jogo percebe quais bits você erra, e se a dificuldade é ler ou montar, e traz mais desafios desse tipo.</p></div>
+    <div class="card"><h3>Modo Aprender</h3><p>Sem relógio, para quem está começando. Só sobe de nível quem mostra domínio; quem trava, volta um degrau.</p></div>
+    <div class="card"><h3>Para a sala de aula</h3><p>Partidas em grupo na rede local, estatísticas por aluno e relatório para o professor.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Telas</h2>
+  <div class="shots">
+    <figure><img src="img/menu_principal.png" width="1024" height="600" alt="Menu principal do jogo, com as opções Um Jogador, Multijogador, Sistemas Numéricos e Como Jogar"><figcaption>Menu principal</figcaption></figure>
+    <figure><img src="img/jogo_bits_dec_hex.png" width="1024" height="600" loading="lazy" alt="Partida no modo Misto: duas linhas de desafio com oito bits, valor decimal à esquerda e hexadecimal à direita"><figcaption>Modo Misto: bits, decimal e hexadecimal</figcaption></figure>
+    <figure><img src="img/jogo_hex.png" width="1024" height="600" loading="lazy" alt="Partida no modo Hexadecimal"><figcaption>Modo Hexadecimal</figcaption></figure>
+    <figure><img src="img/mp_partida.png" width="1024" height="600" loading="lazy" alt="Partida em grupo, com o placar dos jogadores ao lado do tabuleiro"><figcaption>Partida em grupo</figcaption></figure>
+  </div>
+</section>
+
+<section id="baixar">
+  <h2>Baixar</h2>
+  <div class="cols">
+    <div class="card">
+      <span class="tag">Windows · v3.1 · 22 MB</span>
+      <h3>Windows</h3>
+      <ul><li>Windows 10 ou 11, 64 bits</li><li>Não precisa instalar: baixe e abra</li><li>O Windows pode avisar que o editor é desconhecido; escolha "Mais informações" → "Executar assim mesmo"</li></ul>
+      <a class="btn" href="https://github.com/aliiddar/universal-language/releases/latest/download/UniversalLanguage.exe">Baixar .exe</a>
+    </div>
+    <div class="card">
+      <span class="tag">Linux · v3.1 · 26 MB</span>
+      <h3>Linux</h3>
+      <ul><li>64 bits (x86_64), com glibc 2.36 ou mais nova: Debian 12, Ubuntu 24.04, Fedora 38…</li><li>Dê permissão e execute:<br><code>chmod +x UniversalLanguage-x86_64.AppImage</code></li></ul>
+      <a class="btn" href="https://github.com/aliiddar/universal-language/releases/latest/download/UniversalLanguage-x86_64.AppImage">Baixar AppImage</a>
+    </div>
+    <div class="card">
+      <span class="tag">Web · 0.6.3 · 414 MB</span>
+      <h3>Servidor de sala</h3>
+      <ul><li>Máquina virtual pronta (OVA) para o VirtualBox 7</li><li>Os alunos jogam pelo navegador, no computador ou no celular, sem instalar nada</li><li>Funciona só na rede local, sem internet</li></ul>
+      <a class="btn" href="https://github.com/aliiddar/universal-language/releases/latest/download/UniversalLanguage-web-0.6.3.ova">Baixar OVA</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Como usar o servidor de sala</h2>
+  <ol>
+    <li>Instale o <a href="https://www.virtualbox.org/">VirtualBox 7</a> no computador que vai ficar ligado durante a aula. A máquina virtual usa 1 GB de memória.</li>
+    <li>No VirtualBox: <strong>Arquivo → Importar Appliance</strong> e escolha o arquivo <code>.ova</code>. Confira que a placa de rede está em <strong>Bridge</strong>, no adaptador ligado à rede da sala.</li>
+    <li>Inicie a máquina. No primeiro uso ela pergunta a configuração de rede; sem resposta em 60 segundos, usa a automática (DHCP).</li>
+    <li>A tela da máquina mostra o endereço do jogo, como <code>http://192.168.0.50:8123</code>. Os alunos abrem esse endereço no navegador.</li>
+    <li>A tecla <strong>M</strong> abre a manutenção. Na primeira vez você cria a senha de manutenção (mínimo de 8 caracteres). Guarde-a: ela não pode ser trocada nem recuperada. Se perder, importe a OVA de novo.</li>
+  </ol>
+  <p>A máquina não aceita acesso remoto: tudo é feito pela tela dela, no menu de manutenção.</p>
+</section>
+
+<section>
+  <h2>Conferir os arquivos</h2>
+  <p>SHA-256 de cada arquivo desta versão:</p>
+  <table class="sums">
+    <tr><td>UniversalLanguage.exe</td><td><code>d346d9f085e0b35ee58aec579d522851d4bcb67adfeb040d304ed16973045ab7</code></td></tr>
+    <tr><td>UniversalLanguage-x86_64.AppImage</td><td><code>1d56e42c9e5e9113802b4c8d723468806d5d15501581fcffcce0c2d6acd882f3</code></td></tr>
+    <tr><td>UniversalLanguage-web-0.6.3.ova</td><td><code>89c8d97aba185dc77b2e0bec8221a4c772ae921b9703a5c55d8643a4beb153a0</code></td></tr>
+  </table>
+</section>
+</main>
+
+<footer>
+  <p>Desenvolvido por Ali Iddar · CTISM/UFSM. © 2026 Ali Iddar. Todos os direitos reservados.</p>
+  <p>Fontes Big Shoulders Display e JetBrains Mono, sob a SIL Open Font License.</p>
+</footer>
+
+<script>
+// Os 8 bits do topo: liga/desliga e mostra o valor em decimal e hexadecimal.
+const bits = document.getElementById('bits'), dec = document.getElementById('dec'), hex = document.getElementById('hex');
+let v = 128;
+for (let w = 128; w >= 1; w /= 2) {
+  const b = bits.appendChild(document.createElement('button'));
+  b.type = 'button'; b.title = String(w);
+  b.onclick = () => { v ^= w; draw(); };
+}
+function draw() {
+  [...bits.children].forEach((b, i) => { const on = !!(v & (128 >> i)); b.textContent = on ? 1 : 0; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', 'bit ' + (128 >> i)); });
+  dec.textContent = v; hex.textContent = '0x' + v.toString(16).toUpperCase().padStart(2, '0');
+}
+draw();
+</script>
+</body>
+</html>

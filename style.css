@@ -1,0 +1,59 @@
+@font-face { font-family: "Big Shoulders Display"; font-weight: 700; font-display: swap; src: url("fonts/BigShouldersDisplay-Bold.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-display: swap; src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2"); }
+
+:root {
+  --bg: #f4f8fc; --panel: #fff; --band: #dff0fd; --line: #c3d3e3;
+  --ink: #0e4468; --text: #33506a; --muted: #5d7388; --blue: #056ba6;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 var(--mono); }
+main, header, footer { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); color: var(--ink); text-transform: uppercase; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(3rem, 11vw, 5.5rem); letter-spacing: .01em; }
+h2 { font-size: 2.1rem; margin-bottom: 18px; }
+h3 { font-size: 1.5rem; text-transform: none; }
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+code { background: var(--band); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+.chip { border: 2px solid var(--line); border-radius: 6px; padding: 4px 10px; background: var(--panel); color: var(--ink); text-decoration: none; font-size: 13px; }
+.hero { text-align: center; padding: 28px 0 52px; }
+.hero p { max-width: 62ch; margin: 18px auto 0; }
+
+/* A linha de desafio do menu do jogo, aqui clicável */
+.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 26px 0 6px; }
+.val { min-width: 4.2em; padding: 7px 10px; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 17px; }
+.bits { display: flex; gap: 5px; }
+.bits button { width: 32px; height: 38px; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); font: 700 15px var(--mono); cursor: pointer; }
+.bits button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.hint { font-size: 13px; color: var(--muted); }
+
+.btn { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font: 700 1.25rem var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 10px 22px; border-radius: 8px; }
+.btn:hover { background: var(--ink); }
+.hero .btn { margin-top: 26px; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.card p, .card ul { margin: 0; }
+.card ul { padding-left: 18px; font-size: 14px; }
+.card .btn { margin-top: auto; text-align: center; }
+.tag { font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+ol { padding-left: 22px; }
+ol li { margin-bottom: 8px; }
+.sums { font-size: 12.5px; overflow-x: auto; }
+.sums td { padding: 4px 14px 4px 0; vertical-align: top; }
+.sums td:last-child { overflow-wrap: anywhere; }
+footer { padding-top: 26px; padding-bottom: 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.cols.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
